@@ -1,0 +1,617 @@
+<title>Светъл Път — визуален преглед</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  @font-face{
+    font-family:'PT Sans'; font-style:normal; font-weight:400; font-display:swap;
+    src:url('fonts/ptsans-400.ttf') format('truetype');
+  }
+  @font-face{
+    font-family:'PT Sans'; font-style:normal; font-weight:700; font-display:swap;
+    src:url('fonts/ptsans-700.ttf') format('truetype');
+  }
+  @font-face{
+    font-family:'PT Serif'; font-style:normal; font-weight:400; font-display:swap;
+    src:url('fonts/ptserif-400.ttf') format('truetype');
+  }
+  @font-face{
+    font-family:'PT Serif'; font-style:normal; font-weight:700; font-display:swap;
+    src:url('fonts/ptserif-700.ttf') format('truetype');
+  }
+
+  :root{
+    --bg:#FBF6EC;
+    --bg-soft:#F2E9D7;
+    --panel:#FFFFFF;
+    --ink:#2C3942;
+    --ink-soft:#67737C;
+    --ink-faint:#9CA6AC;
+    --accent:#C8973F;
+    --accent-deep:#A97B2E;
+    --accent-tint:#F3E2BC;
+    --sky:#C3DCE0;
+    --sky-tint:#EAF3F3;
+    --sage:#8A9B7C;
+    --line:#E9DEC3;
+    --glow-1:#FFE6B8;
+    --glow-2:#FFD79B;
+    --surface-dark:#33424A;
+    --surface-dark-2:#3C4D55;
+    --on-dark:#F5EEDC;
+    --on-dark-soft:#C6D0CE;
+    --radius-sm:14px;
+    --radius:22px;
+    --radius-lg:32px;
+    --radius-pill:999px;
+    --ease:cubic-bezier(.22,.8,.3,1);
+    --serif:'PT Serif', Georgia, 'Times New Roman', serif;
+    --sans:'PT Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1A2227;
+      --bg-soft:#212A30;
+      --panel:#242F36;
+      --ink:#EEE6D4;
+      --ink-soft:#AFB9BC;
+      --ink-faint:#798388;
+      --accent:#E0B35E;
+      --accent-deep:#E7C178;
+      --accent-tint:#3B3322;
+      --sky:#3F5B62;
+      --sky-tint:#233036;
+      --sage:#7E9272;
+      --line:#34424A;
+      --glow-1:#5C4A2C;
+      --glow-2:#6E5733;
+      --surface-dark:#141B1F;
+      --surface-dark-2:#192226;
+      --on-dark:#F2E9D6;
+      --on-dark-soft:#B9C3C2;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1A2227; --bg-soft:#212A30; --panel:#242F36; --ink:#EEE6D4; --ink-soft:#AFB9BC;
+    --ink-faint:#798388; --accent:#E0B35E; --accent-deep:#E7C178; --accent-tint:#3B3322;
+    --sky:#3F5B62; --sky-tint:#233036; --sage:#7E9272; --line:#34424A;
+    --glow-1:#5C4A2C; --glow-2:#6E5733; --surface-dark:#141B1F; --surface-dark-2:#192226;
+    --on-dark:#F2E9D6; --on-dark-soft:#B9C3C2;
+  }
+  :root[data-theme="light"]{
+    --bg:#FBF6EC; --bg-soft:#F2E9D7; --panel:#FFFFFF; --ink:#2C3942; --ink-soft:#67737C;
+    --ink-faint:#9CA6AC; --accent:#C8973F; --accent-deep:#A97B2E; --accent-tint:#F3E2BC;
+    --sky:#C3DCE0; --sky-tint:#EAF3F3; --sage:#8A9B7C; --line:#E9DEC3;
+    --glow-1:#FFE6B8; --glow-2:#FFD79B; --surface-dark:#33424A; --surface-dark-2:#3C4D55;
+    --on-dark:#F5EEDC; --on-dark-soft:#C6D0CE;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition-duration:0.01ms !important;}
+  }
+  h1,h2,h3{font-family:var(--serif); font-weight:700; text-wrap:balance; margin:0;}
+  p{margin:0;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--accent-deep); outline-offset:3px; border-radius:4px;}
+
+  .wrap{max-width:1100px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV (floating rounded bar) ---------- */
+  .nav-seat{position:sticky; top:14px; z-index:50; padding:0 20px;}
+  nav.topbar{
+    max-width:1100px; margin:0 auto;
+    background:color-mix(in srgb, var(--panel) 92%, transparent);
+    backdrop-filter:blur(14px);
+    border:1px solid var(--line);
+    border-radius:var(--radius-pill);
+    box-shadow:0 10px 30px -20px rgba(40,40,20,.18);
+    transition:box-shadow .3s var(--ease), background-color .3s var(--ease);
+  }
+  nav.topbar.scrolled{ box-shadow:0 16px 36px -18px rgba(40,40,20,.28);}
+  .nav-inner{
+    padding:12px 10px 12px 22px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+  }
+  .wordmark{font-family:var(--serif); font-weight:700; font-size:1.18rem; letter-spacing:.01em; white-space:nowrap;}
+  .wordmark .rule{display:block; width:28px; height:2px; border-radius:2px; background:var(--accent); margin-top:5px;}
+  .nav-links{display:flex; gap:22px; list-style:none; margin:0; padding:0; font-size:.9rem;}
+  .nav-links a{text-decoration:none; color:var(--ink-soft); transition:color .2s ease;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    display:flex; align-items:center; gap:9px; font-family:var(--sans); font-weight:700;
+    font-size:.88rem; white-space:nowrap; color:#2A1F0D;
+    background:linear-gradient(180deg, var(--accent-tint), var(--accent));
+    padding:10px 18px; border-radius:var(--radius-pill); text-decoration:none;
+    transition:transform .2s var(--ease), box-shadow .2s var(--ease);
+    box-shadow:0 6px 16px -8px rgba(169,123,46,.55);
+  }
+  .nav-cta:hover{transform:translateY(-1px); box-shadow:0 10px 20px -8px rgba(169,123,46,.6);}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero-seat{padding:26px 20px 0;}
+  .hero{
+    position:relative; overflow:hidden; color:var(--ink);
+    border-radius:var(--radius-lg);
+    background:
+      radial-gradient(60% 70% at 78% 8%, rgba(255,255,255,.55), transparent 60%),
+      linear-gradient(160deg, #FDF2DD 0%, #FBE7C3 38%, #F4D9B0 62%, #D9E7E4 100%);
+    min-height:min(84vh, 660px);
+    display:flex; flex-direction:column; justify-content:center;
+    padding:72px 0 64px;
+  }
+  .hero-canvas{
+    position:absolute; inset:0; width:100%; height:100%;
+    pointer-events:none; display:block;
+  }
+  .hero-content{position:relative; z-index:2; padding:0 44px; max-width:1100px; margin:0 auto; width:100%;}
+  .eyebrow{
+    font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+    color:var(--accent-deep); margin-bottom:16px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 4.6vw, 3.3rem); line-height:1.16; max-width:16ch;
+    color:#30291A;
+  }
+  .hero-sub{
+    margin-top:18px; max-width:44ch; font-size:1.08rem; color:#4D4330; line-height:1.65;
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:16px; margin-top:34px; align-items:center;}
+  .btn-call{
+    display:inline-flex; align-items:center; gap:10px;
+    background:linear-gradient(180deg, #3C4C55, #2C3942); color:var(--on-dark);
+    font-family:var(--serif); font-weight:700;
+    font-size:1.05rem; padding:16px 28px; border-radius:var(--radius-pill);
+    text-decoration:none; box-shadow:0 14px 30px -14px rgba(44,57,66,.55);
+    transition:transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .btn-call:hover{transform:translateY(-2px); box-shadow:0 18px 34px -12px rgba(44,57,66,.6);}
+  .btn-call .dot{width:8px; height:8px; border-radius:50%; background:#8FD6A6; box-shadow:0 0 0 4px rgba(143,214,166,.25);}
+  .link-plan{font-size:.95rem; color:#4D4330; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(77,67,48,.4); font-weight:700;}
+
+  /* ---------- URGENT (calm rounded card, not a dark band) ---------- */
+  .urgent-seat{padding:40px 20px 0;}
+  .urgent{
+    max-width:1100px; margin:0 auto; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius-lg); padding:52px 48px; box-shadow:0 20px 50px -34px rgba(40,40,20,.18);
+  }
+  .urgent-grid{display:grid; grid-template-columns:1fr 1.5fr; gap:48px; align-items:start;}
+  .urgent h2{color:var(--ink); font-size:1.6rem; max-width:14ch;}
+  .urgent-kicker{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-deep); font-weight:700; margin-bottom:12px; display:block;}
+  .urgent p.lead{margin-top:14px; color:var(--ink-soft); max-width:30ch; font-size:.96rem;}
+  .steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:24px;}
+  .step{display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:start;}
+  .step .num{
+    font-family:var(--serif); font-weight:700; font-size:1.05rem; color:var(--accent-deep); line-height:1;
+    width:38px; height:38px; border-radius:50%; background:var(--accent-tint);
+    display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .step h3{font-size:1.04rem; color:var(--ink); margin-bottom:4px;}
+  .step p{color:var(--ink-soft); font-size:.92rem; max-width:48ch;}
+  @media (max-width:760px){ .urgent{padding:36px 28px;} .urgent-grid{grid-template-columns:1fr;} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block{padding:84px 0;}
+  .block-head{max-width:46ch; margin-bottom:46px;}
+  .kicker{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-deep); font-weight:700; display:block; margin-bottom:12px;}
+  .block-head h2{font-size:1.9rem; color:var(--ink);}
+  .block-head .desc{margin-top:14px; color:var(--ink-soft); font-size:1rem; max-width:42ch;}
+
+  /* services */
+  .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .svc-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:34px 30px; display:flex; flex-direction:column; gap:16px;
+    box-shadow:0 18px 40px -30px rgba(40,40,20,.2);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .svc-card:hover{transform:translateY(-4px); box-shadow:0 24px 46px -26px rgba(40,40,20,.26);}
+  .svc-card h3{font-size:1.2rem; color:var(--ink);}
+  .svc-card .price-tag{
+    font-size:.76rem; color:var(--accent-deep); font-weight:700; letter-spacing:.02em;
+    background:var(--accent-tint); display:inline-block; padding:5px 12px; border-radius:var(--radius-pill); width:fit-content;
+  }
+  .svc-card p.body{color:var(--ink-soft); font-size:.92rem; flex:0 0 auto;}
+  .svc-card ul{list-style:none; margin:4px 0 0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  .svc-card li{display:flex; gap:9px; align-items:flex-start; font-size:.84rem; color:var(--ink-soft);}
+  .svc-card li::before{content:"✓"; color:var(--sage); font-weight:700; font-size:.82rem; line-height:1.3;}
+  @media (max-width:760px){ .svc-grid{grid-template-columns:1fr;} }
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:52px; align-items:center;}
+  .founder-photo{
+    aspect-ratio:4/5; border-radius:var(--radius-lg); background:var(--sky-tint);
+    border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:28px; position:relative;
+  }
+  .founder-photo .ph-label{font-size:.78rem; color:var(--ink-faint); line-height:1.5;}
+  .founder-photo .frame-mark{position:absolute; inset:16px; border:1.5px dashed var(--line); border-radius:var(--radius);}
+  blockquote{font-family:var(--serif); font-style:italic; font-size:1.3rem; line-height:1.55; color:var(--ink); margin:0;}
+  blockquote::before{content:"“"; color:var(--accent); font-size:1.4em; line-height:0; vertical-align:-.1em;}
+  .founder-name{margin-top:20px; font-weight:700; font-size:.95rem;}
+  .founder-role{color:var(--ink-faint); font-size:.82rem; margin-top:2px;}
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* testimonials */
+  .testi-note{font-size:.8rem; color:var(--ink-faint); margin-bottom:28px; font-style:italic;}
+  .testi-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+  .testi-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:30px 32px; box-shadow:0 18px 40px -30px rgba(40,40,20,.2);
+  }
+  .testi-card p{font-family:var(--serif); font-size:1.05rem; line-height:1.55; color:var(--ink);}
+  .testi-meta{margin-top:18px; display:flex; align-items:center; gap:10px;}
+  .stars{color:var(--accent); font-size:.85rem; letter-spacing:1px;}
+  .testi-who{font-size:.82rem; color:var(--ink-faint);}
+  @media (max-width:760px){ .testi-grid{grid-template-columns:1fr;} }
+
+  /* faq */
+  .faq-list{display:flex; flex-direction:column; gap:12px;}
+  details{
+    border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--panel);
+    padding:4px 22px; transition:box-shadow .2s ease;
+  }
+  details[open]{box-shadow:0 14px 30px -24px rgba(40,40,20,.2);}
+  summary{
+    cursor:pointer; padding:18px 2px; font-family:var(--serif); font-weight:700; font-size:1.02rem;
+    display:flex; justify-content:space-between; align-items:center; gap:16px; list-style:none;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{
+    content:"+"; font-family:var(--sans); color:var(--accent-deep); font-size:1.1rem; font-weight:700; flex:0 0 auto;
+    width:26px; height:26px; border-radius:50%; background:var(--accent-tint);
+    display:flex; align-items:center; justify-content:center;
+  }
+  details[open] summary::after{content:"−";}
+  details p{padding:0 2px 20px; color:var(--ink-soft); max-width:62ch; font-size:.95rem;}
+
+  /* footer */
+  .foot-seat{padding:40px 20px 28px;}
+  footer{
+    max-width:1100px; margin:0 auto; background:var(--surface-dark); color:var(--on-dark-soft);
+    padding:56px 48px 32px; border-radius:var(--radius-lg);
+  }
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px;}
+  footer h4{font-family:var(--sans); font-weight:700; font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--on-dark-soft); opacity:.7; margin-bottom:16px;}
+  footer .wordmark{color:var(--on-dark);}
+  footer .wordmark .rule{background:var(--accent);}
+  footer p.tagline{margin-top:14px; max-width:30ch; color:var(--on-dark-soft); font-size:.9rem;}
+  footer ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; font-size:.9rem;}
+  footer a{text-decoration:none; color:var(--on-dark-soft);}
+  footer a:hover{color:var(--on-dark);}
+  .foot-phone{font-family:var(--serif); font-weight:700; font-size:1.3rem; color:var(--on-dark);}
+  .foot-bottom{
+    margin-top:48px; padding-top:22px; border-top:1px solid rgba(255,255,255,.1);
+    display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap;
+    font-size:.78rem; color:var(--on-dark-soft); opacity:.75;
+  }
+  @media (max-width:760px){ footer{padding:44px 28px 26px;} .foot-grid{grid-template-columns:1fr; gap:32px;} }
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .reveal.in{opacity:1; transform:none;}
+</style>
+
+<div class="nav-seat">
+  <nav class="topbar" id="nav">
+    <div class="nav-inner">
+      <div class="wordmark">Светъл Път<span class="rule"></span></div>
+      <ul class="nav-links">
+        <li><a href="#услуги">Услуги</a></li>
+        <li><a href="#за-нас">За нас</a></li>
+        <li><a href="#сега">Какво да направите сега</a></li>
+        <li><a href="#отзиви">Отзиви</a></li>
+      </ul>
+      <a class="nav-cta" href="tel:0800700100">0800 700 100</a>
+    </div>
+  </nav>
+</div>
+
+<div class="hero-seat">
+  <header class="hero">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <span class="eyebrow">Погребална агенция · Варна</span>
+      <h1>Светъл път през най-тежкия ден.</h1>
+      <p class="hero-sub">Денонощно на линия — обаждате се, ние поемаме организацията, документите и координацията, за да останете до семейството си.</p>
+      <div class="hero-actions">
+        <a class="btn-call" href="tel:0800700100"><span class="dot"></span> Обадете се сега · 0800 700 100</a>
+        <a class="link-plan" href="#планиране">Планирате предварително?</a>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div class="urgent-seat" id="сега">
+  <div class="urgent">
+    <div class="urgent-grid">
+      <div>
+        <span class="urgent-kicker">Точно сега</span>
+        <h2>Ако загубата е от последните часове</h2>
+        <p class="lead">Няма нищо, което трябва да подготвите предварително. Едно обаждане е достатъчно.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><span class="num">01</span><div><h3>Обадете се</h3><p>На 0800 700 100, по всяко време — ден, нощ, празник. Отговаря човек, не телефонен секретар.</p></div></li>
+        <li class="step reveal"><span class="num">02</span><div><h3>Ние поемаме организацията</h3><p>Документи, транспорт, координация с духовник и гробищен парк, грижа за починалия.</p></div></li>
+        <li class="step reveal"><span class="num">03</span><div><h3>Вие сте до близките си</h3><p>Ние се занимаваме с всичко останало — без да ви карате да тичате между институции.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="услуги">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <span class="kicker">Услуги</span>
+      <h2>Три пътя, един и същ грижовен подход</h2>
+      <p class="desc">Всеки пакет показва точно какво включва — без дребен шрифт и без изненади при фактурата.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc-card">
+        <h3>Директна кремация</h3>
+        <span class="price-tag">От 890 лв. · указателна цена</span>
+        <p class="body">Опростена грижа без изпращане и обред — за семейства, които желаят тих, скромен ритуал на по-късен етап.</p>
+        <ul>
+          <li>Транспорт и документи</li>
+          <li>Разрешителни и регистрация</li>
+          <li>Урна по избор</li>
+        </ul>
+      </div>
+      <div class="svc-card">
+        <h3>Традиционно погребение</h3>
+        <span class="price-tag">От 1 650 лв. · указателна цена</span>
+        <p class="body">Пълен ритуал с изпращане, зала за поклонение и координация с гробищния парк във Варна.</p>
+        <ul>
+          <li>Зала за поклонение</li>
+          <li>Ковчег и аранжировка</li>
+          <li>Координация с парка</li>
+          <li>Транспорт на близки</li>
+        </ul>
+      </div>
+      <div class="svc-card">
+        <h3>Православен обред</h3>
+        <span class="price-tag">От 1 890 лв. · указателна цена</span>
+        <p class="body">Пълно съответствие с православната традиция — свещеник, панихида, 40-дневен и годишен помен по желание.</p>
+        <ul>
+          <li>Връзка със свещеник</li>
+          <li>Църковни обредни атрибути</li>
+          <li>Панихида и помени</li>
+          <li>Съпровод стъпка по стъпка</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="background:var(--bg-soft)" id="за-нас">
+  <div class="wrap">
+    <div class="about-grid reveal">
+      <div class="founder-photo">
+        <div class="frame-mark"></div>
+        <span class="ph-label">Място за реална снимка<br>на основателя<br>(добавя се преди старта)</span>
+      </div>
+      <div>
+        <span class="kicker">За нас</span>
+        <blockquote>Основахме Светъл Път, за да посрещаме всяко семейство така, както бихме искали да посрещнат нашето собствено — с търпение, честност и без забързаност.</blockquote>
+        <p class="founder-name">[Име на основателя]</p>
+        <p class="founder-role">Основател, Светъл Път — Варна</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="отзиви">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <span class="kicker">Отзиви</span>
+      <h2>Какво споделят семействата</h2>
+    </div>
+    <p class="testi-note">Примерни отзиви за визуализация — заменят се с реални отзиви на клиенти след старта.</p>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <p>Обадихме се в 3 през нощта и някой вдигна веднага. Не се чувствахме сами в нито един момент.</p>
+        <div class="testi-meta"><span class="stars">★★★★★</span><span class="testi-who">Пример — семейство от Варна</span></div>
+      </div>
+      <div class="testi-card">
+        <p>Обясниха ни всичко ясно, без да бързат и без скрити такси. Точно каквото ни трябваше тогава.</p>
+        <div class="testi-meta"><span class="stars">★★★★★</span><span class="testi-who">Пример — семейство от Варна</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <span class="kicker">Чести въпроси</span>
+      <h2>Преди да се обадите</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details>
+        <summary>Трябва ли да дойда лично, за да уредя всичко?</summary>
+        <p>Не веднага. По телефона уточняваме най-важното и насрочваме среща в удобно за вас време — само едно обаждане е нужно в първия момент.</p>
+      </details>
+      <details>
+        <summary>Какво ако случаят е през нощта или в почивен ден?</summary>
+        <p>Работим денонощно, 365 дни в годината. Линията се вдига от реален човек, не от секретар.</p>
+      </details>
+      <details>
+        <summary>Колко бързо можете да дойдете във Варна и околността?</summary>
+        <p>Обичайно в рамките на час след обаждането, в зависимост от района.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="foot-seat" id="контакти">
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="wordmark">Светъл Път<span class="rule"></span></div>
+        <p class="tagline">Погребална агенция във Варна. Денонощно на линия, с грижа за всяко семейство.</p>
+      </div>
+      <div>
+        <h4>Контакт</h4>
+        <ul>
+          <li class="foot-phone"><a href="tel:0800700100">0800 700 100</a></li>
+          <li><a href="mailto:info@svetalput.bg">info@svetalput.bg</a></li>
+          <li>[Адрес на офиса], Варна</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Обслужваме</h4>
+        <ul>
+          <li>Варна (всички райони)</li>
+          <li>Девня · Белослав</li>
+          <li>Аксаково · Суворово</li>
+          <li>Долен Чифлик</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Светъл Път. Всички права запазени.</span>
+      <span>Визуален преглед — не е публичен сайт</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function heroScene(){
+    var canvas = document.getElementById('heroCanvas');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var hero = canvas.parentElement;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0;
+
+    function resize(){
+      W = hero.clientWidth; H = hero.clientHeight;
+      canvas.width = Math.max(1, W * DPR);
+      canvas.height = Math.max(1, H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize, {passive:true});
+
+    function rand(a, b){ return a + Math.random() * (b - a); }
+
+    var particles = [];
+    var COUNT = 42;
+    function makeParticle(){
+      return {
+        x: rand(0, W), y: rand(H * 0.1, H * 0.98),
+        r: rand(1.4, 4.2),
+        vy: rand(3, 11), vx: rand(-3, 3),
+        base: rand(.22, .62),
+        phase: rand(0, Math.PI * 2), phaseSpeed: rand(.2, .5),
+        warm: Math.random() < .5
+      };
+    }
+    for (var i = 0; i < COUNT; i++) particles.push(makeParticle());
+
+    var rays = [
+      { angle: -0.95, width: .085, speed: .010, len: 1.3 },
+      { angle: -0.62, width: .060, speed: -.007, len: 1.15 },
+      { angle: -1.28, width: .050, speed: .006, len: 1.4 },
+      { angle: -0.35, width: .040, speed: -.009, len: 1.05 }
+    ];
+
+    function sunX(){ return W * 0.76; }
+    function sunY(){ return H * 0.30; }
+
+    var t = 0;
+
+    function draw(dt){
+      ctx.clearRect(0, 0, W, H);
+      var sx = sunX(), sy = sunY();
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (var r = 0; r < rays.length; r++){
+        var ray = rays[r];
+        var ang = ray.angle + Math.sin(t * ray.speed + r) * 0.1;
+        var len = Math.max(W, H) * ray.len;
+        var ex = sx + Math.cos(ang) * len;
+        var ey = sy + Math.sin(ang) * len;
+        var grad = ctx.createLinearGradient(sx, sy, ex, ey);
+        grad.addColorStop(0, 'rgba(255,240,205,0.20)');
+        grad.addColorStop(1, 'rgba(255,240,205,0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = Math.max(40, W * ray.width);
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      var pulse = 0.9 + Math.sin(t * 0.5) * 0.06;
+      var coreR = W * 0.22 * pulse;
+      var core = ctx.createRadialGradient(sx, sy, 0, sx, sy, coreR);
+      core.addColorStop(0, 'rgba(255,247,220,0.85)');
+      core.addColorStop(.55, 'rgba(255,238,198,0.28)');
+      core.addColorStop(1, 'rgba(255,238,198,0)');
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(sx, sy, coreR, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (var j = 0; j < particles.length; j++){
+        var p = particles[j];
+        p.y -= p.vy * dt;
+        p.x += p.vx * dt * 0.4;
+        p.phase += p.phaseSpeed * dt;
+        if (p.y < -12){ p.y = H + 12; p.x = rand(0, W); }
+        if (p.x < -12) p.x = W + 12;
+        if (p.x > W + 12) p.x = -12;
+        var op = p.base * (0.55 + 0.45 * Math.sin(p.phase));
+        var glowR = p.r * 4.2;
+        var pg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowR);
+        var rgb = p.warm ? '255,226,176' : '255,245,224';
+        pg.addColorStop(0, 'rgba(' + rgb + ',' + op + ')');
+        pg.addColorStop(1, 'rgba(' + rgb + ',0)');
+        ctx.fillStyle = pg;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, glowR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    if (reduced){
+      draw(0);
+      return;
+    }
+
+    var last = performance.now();
+    function loop(now){
+      var dt = Math.min((now - last) / 1000, 0.05);
+      last = now; t += dt;
+      draw(dt);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  var navEl = document.getElementById('nav');
+  window.addEventListener('scroll', function(){
+    navEl.classList.toggle('scrolled', window.scrollY > 8);
+  }, {passive:true});
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    var revealEls = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
