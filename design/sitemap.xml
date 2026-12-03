@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Static sitemap TEMPLATE for the Svetal Pat demo. Placeholder domain
+  (svetalput.bg) used throughout; swap for the real domain once chosen.
+  NOT live and NOT for submission to Search Console yet: every page in
+  this demo still carries a noindex robots meta tag
+  (intentional, per README). Submitting a sitemap full of noindex pages
+  would be a contradictory signal. At real launch:
+    1. Remove the per-page noindex meta tag.
+    2. Replace this static file with the dynamic app/sitemap.ts generator
+       (see decoration-by-doroteya's app/sitemap.ts for the pattern),
+       which will also auto-include live obituaries/blog posts.
+    3. Submit the real sitemap URL in Google Search Console.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://svetalput.bg/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/sega.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/uslugi.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/planirane.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/nekrolozi.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/traurni-stoki.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/za-nas.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/resursi.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/vaprosi.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/kontakti.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/blog.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/blog/purvite-24-chasa-sled-zaguba.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/blog/pravoslaven-pomen-traditsii.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/llm-info.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>

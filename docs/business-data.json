@@ -1,0 +1,86 @@
+{
+  "_readme": "Single source of truth for Svetal Pat's business facts. Every value marked [ПОПЪЛНИ: ...] is a placeholder and must be replaced with a real, verified fact before go-live -- never ship a placeholder as if it were real. Structured deliberately so this can be lifted directly into the future shared admin panel's business-profile schema instead of being re-typed by hand. Mirrors the role of lib/business.ts in the decoration-by-doroteya project, kept as plain JSON here since there is no app yet.",
+
+  "legalName": "[ПОПЪЛНИ: точно юридическо наименование, както е по регистрация, напр. „Светъл Път“ ЕООД]",
+  "displayName": "Светъл Път",
+  "tagline": "Светъл път през най-тежкия ден.",
+  "industry": "Погребална агенция",
+  "foundedYear": "[ПОПЪЛНИ: година на основаване]",
+
+  "contact": {
+    "phone": "[ПОПЪЛНИ: реален денонощен телефон -- демо текущо показва 0800 700 100 като примерен]",
+    "phoneDisplay": "[ПОПЪЛНИ: същия номер, форматиран за показване]",
+    "email": "[ПОПЪЛНИ: реален имейл -- демо текущо показва info@svetalput.bg като примерен]",
+    "website": "[ПОПЪЛНИ: реален домейн, напр. https://svetalput.bg]"
+  },
+
+  "address": {
+    "_note": "Демото нарочно няма адрес -- kontakti.html казва изрично 'Офис адресът се добавя, когато е истински.' Funeral agencies are storefront businesses (families visit in person), unlike Doroteya's home-based business -- so this address SHOULD be public once confirmed, not hidden like Doroteya's geo-coordinates.",
+    "streetAddress": "[ПОПЪЛНИ: точен адрес на офиса]",
+    "addressLocality": "Варна",
+    "postalCode": "[ПОПЪЛНИ: пощенски код]",
+    "addressCountry": "BG"
+  },
+
+  "hours": {
+    "_note": "Сайтът обещава денонощна линия 24/7, включително празници -- потвърдено многократно в копито (sega.html, index.html, vaprosi.html). Няма нужда от placeholder тук, освен ако офисът за срещи с клиенти има отделни приемни часове.",
+    "phoneAvailability": "Денонощно, 24/7, включително празници",
+    "officeVisitsByAppointment": "[ПОПЪЛНИ: ако офисът има отделни приемни часове за срещи -- в момента сайтът казва среща се урежда по телефона в удобен час]"
+  },
+
+  "areaServed": [
+    "Варна",
+    "Девня",
+    "Белослав",
+    "Аксаково",
+    "Суворово",
+    "Долен чифлик"
+  ],
+
+  "founder": {
+    "name": "[ПОПЪЛНИ: име на основателя -- демо казва 'Име на основателя — предстои']",
+    "role": "Основател, Светъл Път — Варна",
+    "photoPath": "[ПОПЪЛНИ: реална снимка, замества images/road-portrait.jpg]",
+    "quote": "Основахме Светъл Път, за да посрещаме всяко семейство така, както бихме искали да посрещнат нашето собствено — с търпение, честност и без забързаност."
+  },
+
+  "social": {
+    "facebook": "[ПОПЪЛНИ: URL на Facebook страницата]",
+    "instagram": "[ПОПЪЛНИ: ако има]"
+  },
+
+  "services": [
+    {
+      "id": "krematsia",
+      "name": "Директна кремация",
+      "priceEUR": 1200,
+      "description": "Без поклонение и без свещеник. Транспорт, документи, организация, хладилна камера, координация с крематориум, капсула след кремацията."
+    },
+    {
+      "id": "poklonenie",
+      "name": "Кремация с поклонение",
+      "priceEUR": 1400,
+      "description": "Същото като директна кремация, плюс поклонение преди кремацията."
+    },
+    {
+      "id": "grazhdanski",
+      "name": "Погребение с граждански ритуал",
+      "priceEUR": 1400,
+      "description": "Обикновен ковчег и драперия, обличане, хладилна камера, една скръбна вест, три питки, вино, свещи, 10 подавки. Без свещеник."
+    },
+    {
+      "id": "pravoslaven",
+      "name": "Православен обред",
+      "priceEUR": 1600,
+      "description": "Погребението от гражданския пакет, плюс свещеник и опело. 40-ият ден е включен; 3, 6, 9 и 12 месеца по желание, отделно."
+    }
+  ],
+
+  "pricingNote": "Цените по-горе са от съществуващото демо копи (design/uslugi.html) -- реална клиентска тарифа, не измислена за SEO. Над пакета се доплаща за стоки/услуги извън списъка; точната сметка се казва по телефона.",
+
+  "reviews": {
+    "_note": "Демото показва примерни/примерни отзиви изрично маркирани като пример -- 'Примерни отзиви за демото. След старта тук стоят реални думи на семейства.' НЕ слагайте aggregateRating в JSON-LD, докато няма реални ревюта в Google Business Profile -- fabricating ratings risks a Google manual action and breaks trust on a vertical where trust is everything.",
+    "hasRealReviews": false,
+    "googleBusinessProfileUrl": "[ПОПЪЛНИ: след създаване на профила]"
+  }
+}

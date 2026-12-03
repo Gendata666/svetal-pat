@@ -8,14 +8,15 @@ groundwork for the demo site, ahead of the real Next.js + Payload CMS build.
 - `docs/design-prompt.md` — the full, source-grounded build brief: visual
   direction, page inventory, trust/tone requirements, technical build notes.
   Read this before touching the design.
-- `design/preview.html` — a live, self-contained HTML/CSS/canvas mockup of
-  the homepage (calm morning-light palette, rounded cards, animated hero).
-  Open it directly in a browser — no build step needed.
+- `design/index.html` — the clickable demo (home, urgent help, services,
+  pre-planning, obituaries, about, grief notes, FAQ, contact). Shared
+  styles in `design/styles.css`. `design/preview.html` redirects here.
+  Open `index.html` in a browser — no build step.
 - `design/fonts/` — self-hosted PT Serif / PT Sans (Cyrillic-complete),
   referenced by `preview.html` via relative `@font-face` paths.
-- `design/video/hero-animation.mp4` — a 12s recording of the hero section's
-  canvas animation (sun glow, light rays, bokeh particles), cropped from a
-  real browser capture of `preview.html`.
+- `design/video/hero-road.mp4` — 10s looping hero of an empty road into
+  morning light. `hero-road.jpg` is the poster and the reduced-motion
+  still. `hero-animation.mp4` is the earlier canvas-glow recording, kept.
 
 ## Status
 
