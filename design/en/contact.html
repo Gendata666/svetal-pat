@@ -111,21 +111,7 @@
   <div class="wrap split">
     <div class="stack">
       <h2>Where we work</h2>
-      <p class="desc">Varna and practically all of Varna Province:</p>
-      <ul class="towns">
-        <li>Varna — every district</li>
-        <li>Aksakovo</li>
-        <li>Avren</li>
-        <li>Beloslav</li>
-        <li>Byala</li>
-        <li>Vetrino</li>
-        <li>Valchi Dol</li>
-        <li>Devnya</li>
-        <li>Dolni Chiflik</li>
-        <li>Dalgopol</li>
-        <li>Provadia</li>
-        <li>Suvorovo</li>
-      </ul>
+      <p class="desc">Varna (every district) and practically all of Varna Province — Aksakovo, Avren, Beloslav, Byala, Vetrino, Valchi Dol, Devnya, Dolni Chiflik, Dalgopol, Provadia, Suvorovo. Choose your town in the form on the right.</p>
       <p class="fine">For now we meet by appointment only — call us and we'll agree on a convenient place and time.</p>
       <p><a href="mailto:info@svetalput.bg">info@svetalput.bg</a></p>
     </div>
@@ -162,10 +148,26 @@
               <option value="other">Not sure yet</option>
             </select>
           </label>
-          <label>Where is the service needed?
-            <select name="location" id="location-select">
+          <div class="cf-field">
+            <span class="cf-field-label">Where is the service needed?</span>
+            <div class="cf-location-grid" role="radiogroup" aria-label="Where is the service needed?">
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="varna" /><span>Varna — every district</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="aksakovo" /><span>Aksakovo</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="avren" /><span>Avren</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="beloslav" /><span>Beloslav</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="byala" /><span>Byala</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="vetrino" /><span>Vetrino</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="valchi-dol" /><span>Valchi Dol</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="devnya" /><span>Devnya</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="dolni-chiflik" /><span>Dolni Chiflik</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="dalgopol" /><span>Dalgopol</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="provadia" /><span>Provadia</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="suvorovo" /><span>Suvorovo</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="other" /><span>Somewhere else</span></label>
+            </div>
+            <select name="location" id="location-select" class="cf-location-select">
               <option value="">Choose a town</option>
-              <option value="varna">Varna</option>
+              <option value="varna">Varna — every district</option>
               <option value="aksakovo">Aksakovo</option>
               <option value="avren">Avren</option>
               <option value="beloslav">Beloslav</option>
@@ -179,7 +181,7 @@
               <option value="suvorovo">Suvorovo</option>
               <option value="other">Somewhere else</option>
             </select>
-          </label>
+          </div>
           <label>What's the timeframe?
             <select name="timeframe">
               <option value="">Choose a timeframe</option>

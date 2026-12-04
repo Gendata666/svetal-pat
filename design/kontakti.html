@@ -111,21 +111,7 @@
   <div class="wrap split">
     <div class="stack">
       <h2>Къде работим</h2>
-      <p class="desc">Варна и практически цялата Варненска област:</p>
-      <ul class="towns">
-        <li>Варна — всички райони</li>
-        <li>Аксаково</li>
-        <li>Аврен</li>
-        <li>Белослав</li>
-        <li>Бяла</li>
-        <li>Ветрино</li>
-        <li>Вълчи дол</li>
-        <li>Девня</li>
-        <li>Долни чифлик</li>
-        <li>Дългопол</li>
-        <li>Провадия</li>
-        <li>Суворово</li>
-      </ul>
+      <p class="desc">Варна (всички райони) и практически цялата Варненска област — Аксаково, Аврен, Белослав, Бяла, Ветрино, Вълчи дол, Девня, Долни чифлик, Дългопол, Провадия, Суворово. Изберете вашия град във формата отдясно.</p>
       <p class="fine">Засега приемаме само по уговорка — обадете се и ще се разберем за удобно място и час.</p>
       <p><a href="mailto:info@svetalput.bg">info@svetalput.bg</a></p>
     </div>
@@ -162,10 +148,26 @@
               <option value="other">Все още не знам</option>
             </select>
           </label>
-          <label>Къде е необходима услугата?
-            <select name="location" id="location-select">
+          <div class="cf-field">
+            <span class="cf-field-label">Къде е необходима услугата?</span>
+            <div class="cf-location-grid" role="radiogroup" aria-label="Къде е необходима услугата?">
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="varna" /><span>Варна — всички райони</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="aksakovo" /><span>Аксаково</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="avren" /><span>Аврен</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="beloslav" /><span>Белослав</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="byala" /><span>Бяла</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="vetrino" /><span>Ветрино</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="valchi-dol" /><span>Вълчи дол</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="devnya" /><span>Девня</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="dolni-chiflik" /><span>Долни чифлик</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="dalgopol" /><span>Дългопол</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="provadia" /><span>Провадия</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="suvorovo" /><span>Суворово</span></label>
+              <label class="cf-location-chip"><input type="radio" name="location-chip" value="other" /><span>Друго</span></label>
+            </div>
+            <select name="location" id="location-select" class="cf-location-select">
               <option value="">Изберете населено място</option>
-              <option value="varna">Варна</option>
+              <option value="varna">Варна — всички райони</option>
               <option value="aksakovo">Аксаково</option>
               <option value="avren">Аврен</option>
               <option value="beloslav">Белослав</option>
@@ -179,7 +181,7 @@
               <option value="suvorovo">Суворово</option>
               <option value="other">Друго</option>
             </select>
-          </label>
+          </div>
           <label>Какъв е хоризонтът?
             <select name="timeframe">
               <option value="">Изберете период</option>

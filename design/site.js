@@ -102,8 +102,30 @@
       var serviceSelect = document.getElementById("service-select");
       if (serviceSelect && serviceParam) serviceSelect.value = serviceParam;
       var locationSelect = document.getElementById("location-select");
-      if (locationSelect && locationParam) locationSelect.value = locationParam;
+      if (locationSelect && locationParam) {
+        locationSelect.value = locationParam;
+        var matchingChip = document.querySelector('input[name="location-chip"][value="' + locationParam + '"]');
+        if (matchingChip) matchingChip.checked = true;
+      }
     }
+  }
+
+  // Keep the desktop location chips and the mobile location <select> as one
+  // field: whichever control is visible for the viewport is the one the
+  // visitor actually uses, but both stay in sync either way.
+  var locationChips = document.querySelectorAll('input[name="location-chip"]');
+  var locationSelectEl = document.getElementById("location-select");
+  if (locationChips.length && locationSelectEl) {
+    locationChips.forEach(function (chip) {
+      chip.addEventListener("change", function () {
+        if (chip.checked) locationSelectEl.value = chip.value;
+      });
+    });
+    locationSelectEl.addEventListener("change", function () {
+      locationChips.forEach(function (chip) {
+        chip.checked = chip.value === locationSelectEl.value;
+      });
+    });
   }
 
   document.querySelectorAll('input[type="tel"]').forEach(function (input) {
