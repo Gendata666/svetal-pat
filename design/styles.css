@@ -394,6 +394,7 @@ button.btn-call{width:100%; justify-content:center;}
 .blank-meta{margin:16px 0 0; font-size:.88rem; max-width:28ch; line-height:1.45;}
 .blank-mono .blank-meta{color:#5c5c5c;}
 .blank-color .blank-meta{color:var(--ink-faint);}
+.post-body{max-width:68ch; line-height:1.7;}
 .catalog-block + .catalog-block{margin-top:48px;}
 .catalog-block h2{margin-bottom:8px;}
 .catalog-block .desc{margin-bottom:24px;}
