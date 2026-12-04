@@ -190,8 +190,8 @@ nav.topbar{
 .btn-call:hover{transform:translateY(-1px);}
 .btn-call .dot{width:8px; height:8px; border-radius:50%; background:#7DCA96; box-shadow:0 0 0 4px rgba(125,202,150,.28); flex:0 0 auto;}
 .btn-label{text-align:center;}
-.btn-num{white-space:nowrap;}
-.btn-num::before{content:" · ";}
+.btn-icon{flex:0 0 auto; width:18px; height:18px;}
+.nav-cta{padding:10px 13px;}
 .link-plan{font-size:1rem; color:#3E3628; text-underline-offset:3px; font-weight:700;}
 
 .page-hero{padding:40px 0 0;}
@@ -443,8 +443,6 @@ footer a:hover{color:var(--on-dark);}
   }
   .hero-actions .btn-call,.end-call .btn-call,.page-hero .btn-call{width:100%; justify-content:center;}
   .end-call .end-actions{width:100%;}
-  .btn-num{display:block;}
-  .btn-num::before{content:none;}
   .urgent-grid,.split,.about-grid,.hero-split,.svc-grid,.testi-grid,.card-grid,.blank-grid,.goods-grid,.labor,.field-row,.step-grid{
     grid-template-columns:1fr;
   }

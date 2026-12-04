@@ -106,6 +106,13 @@
     }
   }
 
+  document.querySelectorAll('input[type="tel"]').forEach(function (input) {
+    input.addEventListener("input", function () {
+      var cleaned = input.value.replace(/[^0-9+()\s-]/g, "");
+      if (cleaned !== input.value) input.value = cleaned;
+    });
+  });
+
   document.querySelectorAll("[data-demo-form]").forEach(function (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
