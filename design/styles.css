@@ -334,6 +334,8 @@ textarea{min-height:120px; resize:vertical;}
 .form-ok{
   background:var(--sky-tint); border:1px solid var(--line); border-radius:16px; padding:16px 18px;
 }
+.cf-summary{display:block; margin-bottom:8px; color:var(--ink); font-size:.95rem;}
+.cf-summary[hidden]{display:none;}
 button.btn-call{width:100%; justify-content:center;}
 
 .cf-urgency{display:flex; gap:10px; flex-wrap:wrap;}
@@ -368,7 +370,6 @@ button.btn-call{width:100%; justify-content:center;}
 .cf-location-chip input{position:absolute; opacity:0; width:1px; height:1px; margin:0; pointer-events:none;}
 .cf-location-chip:has(input:checked){background:var(--surface-dark); color:var(--on-dark); border-color:var(--surface-dark);}
 .cf-location-chip:has(input:focus-visible){outline:2px solid var(--accent-deep); outline-offset:2px;}
-.cf-location-select{display:none;}
 
 .notice header{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline;}
 .notice .card-copy p + p{margin-top:0;}
@@ -463,8 +464,7 @@ footer a:hover{color:var(--on-dark);}
   .card-copy{padding:20px;}
   .about-grid{gap:24px;}
   .panel{padding:24px;}
-  .cf-location-grid{display:none;}
-  .cf-location-select{display:block;}
+  .cf-location-grid{grid-template-columns:repeat(2, minmax(0,1fr));}
 }
 @media (min-width:900px){
   .nav-panel{display:none;}

@@ -101,31 +101,11 @@
       }
       var serviceSelect = document.getElementById("service-select");
       if (serviceSelect && serviceParam) serviceSelect.value = serviceParam;
-      var locationSelect = document.getElementById("location-select");
-      if (locationSelect && locationParam) {
-        locationSelect.value = locationParam;
-        var matchingChip = document.querySelector('input[name="location-chip"][value="' + locationParam + '"]');
+      if (locationParam) {
+        var matchingChip = document.querySelector('input[name="location"][value="' + locationParam + '"]');
         if (matchingChip) matchingChip.checked = true;
       }
     }
-  }
-
-  // Keep the desktop location chips and the mobile location <select> as one
-  // field: whichever control is visible for the viewport is the one the
-  // visitor actually uses, but both stay in sync either way.
-  var locationChips = document.querySelectorAll('input[name="location-chip"]');
-  var locationSelectEl = document.getElementById("location-select");
-  if (locationChips.length && locationSelectEl) {
-    locationChips.forEach(function (chip) {
-      chip.addEventListener("change", function () {
-        if (chip.checked) locationSelectEl.value = chip.value;
-      });
-    });
-    locationSelectEl.addEventListener("change", function () {
-      locationChips.forEach(function (chip) {
-        chip.checked = chip.value === locationSelectEl.value;
-      });
-    });
   }
 
   document.querySelectorAll('input[type="tel"]').forEach(function (input) {
@@ -142,8 +122,31 @@
         form.reportValidity();
         return;
       }
-      form.hidden = true;
       var ok = form.nextElementSibling;
+      var summaryEl = ok ? ok.querySelector(".cf-summary") : null;
+      if (summaryEl) {
+        // Echoes back exactly what was selected, including each field's
+        // stable ID (e.g. "krematsia", "varna") -- once this form is wired
+        // to a real inbox/CRM, that ID is what tells Denislav precisely
+        // which service and town the inquiry is about, not just free text.
+        var parts = [];
+        var serviceSelect = form.querySelector("#service-select");
+        if (serviceSelect && serviceSelect.value) {
+          parts.push(serviceSelect.options[serviceSelect.selectedIndex].text + " (ID: " + serviceSelect.value + ")");
+        }
+        var locationChecked = form.querySelector('input[name="location"]:checked');
+        if (locationChecked) {
+          var locLabel = locationChecked.closest(".cf-location-chip").textContent.trim();
+          parts.push(locLabel + " (ID: " + locationChecked.value + ")");
+        }
+        var timeframeSelect = form.querySelector('select[name="timeframe"]');
+        if (timeframeSelect && timeframeSelect.value) {
+          parts.push(timeframeSelect.options[timeframeSelect.selectedIndex].text);
+        }
+        summaryEl.textContent = parts.join(" · ");
+        summaryEl.hidden = parts.length === 0;
+      }
+      form.hidden = true;
       if (ok) {
         ok.hidden = false;
         ok.focus();
