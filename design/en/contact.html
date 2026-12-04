@@ -133,6 +133,65 @@
       <h2>Send a short message</h2>
       <p class="form-help">This form doesn't send messages automatically yet. For an urgent matter, please use the phone.</p>
       <form class="quiet-form" data-demo-form>
+        <fieldset class="cf-urgency" role="radiogroup">
+          <legend class="sr-only">When do you need the service?</legend>
+          <label class="cf-urgency-option">
+            <input type="radio" name="urgency" value="urgent" />
+            <span>Urgent — right now</span>
+          </label>
+          <label class="cf-urgency-option">
+            <input type="radio" name="urgency" value="planning" />
+            <span>Planning ahead</span>
+          </label>
+        </fieldset>
+
+        <p class="cf-urgent-note" hidden>If it's urgent, calling is faster than this form — <a href="tel:+359896800368">0896 800 368</a>. You're welcome to keep going here if you'd rather.</p>
+
+        <div class="cf-extra" hidden>
+          <label>What do you need?
+            <select name="service" id="service-select">
+              <option value="">Choose a service</option>
+              <option value="krematsia">Direct cremation</option>
+              <option value="poklonenie">Cremation with a viewing</option>
+              <option value="grazhdanski">Burial with a civil ceremony</option>
+              <option value="pravoslaven">Orthodox funeral service</option>
+              <option value="planirane">Planning-ahead consultation</option>
+              <option value="nekrolozi">Obituaries / memorial cards</option>
+              <option value="stoki">Funeral supplies</option>
+              <option value="grobove">Grave cleaning</option>
+              <option value="other">Not sure yet</option>
+            </select>
+          </label>
+          <label>Where is the service needed?
+            <select name="location" id="location-select">
+              <option value="">Choose a town</option>
+              <option value="varna">Varna</option>
+              <option value="aksakovo">Aksakovo</option>
+              <option value="avren">Avren</option>
+              <option value="beloslav">Beloslav</option>
+              <option value="byala">Byala</option>
+              <option value="vetrino">Vetrino</option>
+              <option value="valchi-dol">Valchi Dol</option>
+              <option value="devnya">Devnya</option>
+              <option value="dolni-chiflik">Dolni Chiflik</option>
+              <option value="dalgopol">Dalgopol</option>
+              <option value="provadia">Provadia</option>
+              <option value="suvorovo">Suvorovo</option>
+              <option value="other">Somewhere else</option>
+            </select>
+          </label>
+          <label>What's the timeframe?
+            <select name="timeframe">
+              <option value="">Choose a timeframe</option>
+              <option value="asap">As soon as possible</option>
+              <option value="1m">Within 1 month</option>
+              <option value="1-6m">1–6 months</option>
+              <option value="6m+">More than 6 months</option>
+              <option value="researching">Still researching</option>
+            </select>
+          </label>
+        </div>
+
         <div class="field-row">
           <label>Name <input name="name" autocomplete="name" required maxlength="80" /></label>
           <label>Phone <input name="phone" type="tel" autocomplete="tel" required maxlength="30" inputmode="tel" /></label>

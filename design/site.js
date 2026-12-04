@@ -75,6 +75,37 @@
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
 
+  var urgencyInputs = document.querySelectorAll('input[name="urgency"]');
+  if (urgencyInputs.length) {
+    var urgentNote = document.querySelector(".cf-urgent-note");
+    var extraFields = document.querySelector(".cf-extra");
+    var applyUrgency = function (value) {
+      if (urgentNote) urgentNote.hidden = value !== "urgent";
+      if (extraFields) extraFields.hidden = value !== "planning";
+    };
+    urgencyInputs.forEach(function (input) {
+      input.addEventListener("change", function () {
+        if (input.checked) applyUrgency(input.value);
+      });
+    });
+
+    // Deep-link prefill, e.g. kontakti.html?service=krematsia&location=varna
+    var params = new URLSearchParams(window.location.search);
+    var serviceParam = params.get("service");
+    var locationParam = params.get("location");
+    if (serviceParam || locationParam) {
+      var planningRadio = document.querySelector('input[name="urgency"][value="planning"]');
+      if (planningRadio) {
+        planningRadio.checked = true;
+        applyUrgency("planning");
+      }
+      var serviceSelect = document.getElementById("service-select");
+      if (serviceSelect && serviceParam) serviceSelect.value = serviceParam;
+      var locationSelect = document.getElementById("location-select");
+      if (locationSelect && locationParam) locationSelect.value = locationParam;
+    }
+  }
+
   document.querySelectorAll("[data-demo-form]").forEach(function (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();

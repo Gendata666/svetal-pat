@@ -133,6 +133,65 @@
       <h2>Кратко съобщение</h2>
       <p class="form-help">Формата все още не изпраща съобщения автоматично. За спешен случай, моля, използвайте телефона.</p>
       <form class="quiet-form" data-demo-form>
+        <fieldset class="cf-urgency" role="radiogroup">
+          <legend class="sr-only">Кога ви трябва услугата?</legend>
+          <label class="cf-urgency-option">
+            <input type="radio" name="urgency" value="urgent" />
+            <span>Спешно — сега</span>
+          </label>
+          <label class="cf-urgency-option">
+            <input type="radio" name="urgency" value="planning" />
+            <span>Планирам предварително</span>
+          </label>
+        </fieldset>
+
+        <p class="cf-urgent-note" hidden>Ако е спешно, обаждането е по-бързо от формата — <a href="tel:+359896800368">0896 800 368</a>. Можете и да продължите тук, ако предпочитате.</p>
+
+        <div class="cf-extra" hidden>
+          <label>От какво имате нужда?
+            <select name="service" id="service-select">
+              <option value="">Изберете услуга</option>
+              <option value="krematsia">Директна кремация</option>
+              <option value="poklonenie">Кремация с поклонение</option>
+              <option value="grazhdanski">Погребение с граждански ритуал</option>
+              <option value="pravoslaven">Православен обред</option>
+              <option value="planirane">Консултация за предварително планиране</option>
+              <option value="nekrolozi">Некролози / панихидни бланки</option>
+              <option value="stoki">Траурни стоки</option>
+              <option value="grobove">Почистване на гробове</option>
+              <option value="other">Все още не знам</option>
+            </select>
+          </label>
+          <label>Къде е необходима услугата?
+            <select name="location" id="location-select">
+              <option value="">Изберете населено място</option>
+              <option value="varna">Варна</option>
+              <option value="aksakovo">Аксаково</option>
+              <option value="avren">Аврен</option>
+              <option value="beloslav">Белослав</option>
+              <option value="byala">Бяла</option>
+              <option value="vetrino">Ветрино</option>
+              <option value="valchi-dol">Вълчи дол</option>
+              <option value="devnya">Девня</option>
+              <option value="dolni-chiflik">Долни чифлик</option>
+              <option value="dalgopol">Дългопол</option>
+              <option value="provadia">Провадия</option>
+              <option value="suvorovo">Суворово</option>
+              <option value="other">Друго</option>
+            </select>
+          </label>
+          <label>Какъв е хоризонтът?
+            <select name="timeframe">
+              <option value="">Изберете период</option>
+              <option value="asap">Възможно най-скоро</option>
+              <option value="1m">До 1 месец</option>
+              <option value="1-6m">1 – 6 месеца</option>
+              <option value="6m+">Над 6 месеца</option>
+              <option value="researching">Все още проучвам</option>
+            </select>
+          </label>
+        </div>
+
         <div class="field-row">
           <label>Име <input name="name" autocomplete="name" required maxlength="80" /></label>
           <label>Телефон <input name="phone" type="tel" autocomplete="tel" required maxlength="30" inputmode="tel" /></label>
