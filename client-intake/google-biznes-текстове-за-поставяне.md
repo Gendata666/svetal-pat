@@ -1,8 +1,9 @@
 # Google Business Profile — ready-to-paste content
 
 Written from the demo site's existing copy (not invented for SEO) —
-matches `docs/business-data.json`. Everything with `[ПОПЪЛНИ]` needs a
-real value from Denislav before pasting; everything else is ready now.
+matches `docs/business-data.json`. Phone, founder name, and area are now
+confirmed (2026-12-04); the description tone below still needs a final
+nod from Denislav before pasting.
 
 ## 1. Categories
 
@@ -26,8 +27,7 @@ invent a label that isn't offered:
 > транспорт, организация на погребение или кремация, и координация със
 > свещеник при православен обред. Четирите пакета имат обявена цена,
 > казваме сумата за всичко извън пакета преди да започне работата.
-> Работим във Варна и региона — Девня, Белослав, Аксаково, Суворово,
-> Долен чифлик.
+> Работим във Варна и практически цялата Варненска област.
 
 Written in the site's own voice (matches `za-nas.html`/`index.html`
 copy), not generic SEO copy — same discipline as the Doroteya pack's
@@ -50,16 +50,16 @@ description, confirmed with the client before it went live.
 
 ## 4. Service area
 
-Варна (всички райони), Девня, Белослав, Аксаково, Суворово, Долен чифлик
-— matches `areaServed` in `docs/business-data.json`. Add or remove a town
-only if Denislav confirms the agency does/doesn't travel there; don't
-invent one.
+Варна (всички райони), Аксаково, Аврен, Белослав, Бяла, Ветрино, Вълчи
+дол, Девня, Долни чифлик, Дългопол, Провадия, Суворово — matches
+`areaServed` in `docs/business-data.json` (confirmed by Denislav
+2026-12-04: Varna + practically all of Varna Province). Add or remove a
+town only if Denislav says otherwise; don't invent one.
 
 ## 5. Phone
 
-Public phone: **[ПОПЪЛНИ]**. The `0800 700 100` shown throughout the demo
-is explicitly a placeholder (footer on every page: "Телефонът, адресът и
-цените са примерни") — do not paste it into a live profile as if real.
+Public phone: **0896 800 368** — confirmed real number (2026-12-04),
+already live throughout the site. Safe to paste as-is.
 
 ## What NOT to do
 

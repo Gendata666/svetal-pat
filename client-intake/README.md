@@ -1,19 +1,32 @@
 # Client intake pack — Светъл Път
 
-**Status (2026-12-03): Not started.** Unlike Doroteya's pack, nothing here
-can be submitted yet — Denislav hasn't paid, there's no real phone/address/
-founder data, and no Google Business Profile exists. This folder is the
-**ready-to-execute package**: the moment Denislav confirms the missing
-facts (see `viber-искане-на-данни.txt`), everything below can be entered in
-one sitting with no further research needed.
+**Status (2026-12-04): Partially unblocked.** Denislav has confirmed his
+name, phone number, and service area (see below) — the remaining blocker
+is a smaller list now: legal entity name, office address, founder photo,
+email domain, Facebook URL, and sign-off on keeping prices public. This
+folder is the **ready-to-execute package**: the moment the rest lands
+(see `viber-искане-на-данни.txt`), everything below can be entered in one
+sitting with no further research needed.
 
-## What's blocking everything else
+## Confirmed so far (2026-12-04)
 
-Real business facts — legal entity name, phone, office address, founder
-name/photo, towns actually served, social handles. All currently
-placeholders in `docs/business-data.json` at the project root. Send
-`viber-искане-на-данни.txt` first; nothing in this folder can go live
-before that comes back.
+- **Founder:** Денислав Маринов (Denislav Marinov)
+- **Phone:** 0896 800 368 (+359 89 680 0368)
+- **Service area:** Varna and practically all of Varna Province — all 12
+  municipalities (Varna, Aksakovo, Avren, Beloslav, Byala, Vetrino, Valchi
+  Dol, Devnya, Dolni Chiflik, Dalgopol, Provadia, Suvorovo)
+
+All three are now live on the demo site (`design/*.html` and the new
+`design/en/*.html` English mirror) and in `docs/business-data.json`.
+
+## What's still blocking full launch
+
+Legal entity name/form (ЕООД/ЕТ/etc.), office address, founder photo,
+confirmed email domain, Facebook URL, and explicit sign-off on keeping
+the four package prices public. All tracked as placeholders in
+`docs/business-data.json` at the project root. Send
+`viber-искане-на-данни.txt` next; nothing in this folder can go fully
+live before that comes back.
 
 ## Google Business Profile
 
@@ -40,13 +53,17 @@ Zlatnistranici, Yell.bg, Goldenpages.bg.
 other local tactic, and local setup runs in parallel with the site build,
 not after it)
 
-1. Send `viber-искане-на-данни.txt` — get real NAP + founder + area data.
-2. Update `docs/business-data.json` with the real values.
+1. ~~Send `viber-искане-на-данни.txt` — get real NAP + founder + area data.~~
+   Name, phone, and area confirmed 2026-12-04; address, legal entity,
+   photo, email, and Facebook still open — see the updated ask below.
+2. ~~Update `docs/business-data.json` with the real values.~~ Done for
+   name/phone/area.
 3. Create the GBP listing, paste the pre-written text, confirm category
    via the live autosuggest (don't invent a label).
-4. Submit the three Bulgarian directory citations with identical NAP.
+4. Submit the six Bulgarian directory citations with identical NAP.
 5. Set up Apple Business once the address is confirmed.
 6. Only then remove the per-page `noindex` on the real build and submit
-   the sitemap to Search Console.
+   the sitemap to Search Console (now covers bg + en, 28 URLs).
 
-Site (pre-launch demo): design/index.html, no live domain yet.
+Site (pre-launch demo): design/index.html, no live domain yet. English
+mirror at design/en/index.html, reciprocal hreflang wired both ways.

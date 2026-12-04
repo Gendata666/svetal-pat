@@ -1,8 +1,10 @@
 # Google Business Profile — status
 
-**Status (2026-12-03): Not created.** No listing exists. Blocked on real
-NAP data from Denislav — send `viber-искане-на-данни.txt` first; nothing
-here can go live before that comes back.
+**Status (2026-12-04): Not created, partially unblocked.** No listing
+exists yet, but phone (0896 800 368), founder (Денислав Маринов), and
+service area (Varna + all 12 Varna Province municipalities) are now
+confirmed. Still blocked on office address and photos — send
+`viber-искане-на-данни.txt` for the rest before creating the listing.
 
 ## Ownership
 
@@ -32,8 +34,8 @@ anything else on this list").
 
 - Don't invent a Bulgarian category label — only use what the live
   picker's autosuggest shows.
-- Don't publish any description text until Denislav confirms tone and
-  the real phone/area details.
+- Don't publish any description text until Denislav confirms the tone
+  (phone and area are now confirmed and already live on the site).
 - Don't add a star rating or review count anywhere — the demo's
   testimonials are explicitly sample/placeholder (`docs/business-data.json`
   → `reviews`); fabricating a rating risks a Google manual action, on top

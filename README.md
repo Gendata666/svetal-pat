@@ -9,9 +9,22 @@ groundwork for the demo site, ahead of the real Next.js + Payload CMS build.
   direction, page inventory, trust/tone requirements, technical build notes.
   Read this before touching the design.
 - `design/index.html` — the clickable demo (home, urgent help, services,
-  pre-planning, obituaries, about, grief notes, FAQ, contact). Shared
-  styles in `design/styles.css`. `design/preview.html` redirects here.
-  Open `index.html` in a browser — no build step.
+  pre-planning, obituaries, about, grief notes, FAQ, contact, blog).
+  Shared styles in `design/styles.css`. `design/preview.html` redirects
+  here. Open `index.html` in a browser — no build step.
+- `design/en/` — full English mirror of every page (natural translation,
+  not machine), with reciprocal hreflang tags back to the Bulgarian
+  originals and an EN/BG switcher in the nav.
+- `design/blog/`, `design/en/blog/` — two real blog posts per language,
+  linked from `design/blog.html` / `design/en/blog.html`.
+- `design/sitemap.xml`, `design/robots.txt`, `design/llms.txt`,
+  `design/llm-info.html` (+ `en/` counterparts) — SEO/GEO infrastructure,
+  still templates until the site actually launches (see Status below).
+- `docs/business-data.json` — single source of truth for business facts;
+  `docs/seo-keyword-plan.md` — keyword research mapped to pages.
+- `client-intake/` — Google Business Profile, Apple Business, and
+  Bulgarian directory citation package, ready to execute once the
+  remaining facts below are confirmed.
 - `design/fonts/` — self-hosted PT Serif / PT Sans (Cyrillic-complete),
   referenced by `preview.html` via relative `@font-face` paths.
 - `design/video/hero-road.mp4` — 10s looping hero of an empty road into
@@ -20,9 +33,14 @@ groundwork for the demo site, ahead of the real Next.js + Payload CMS build.
 
 ## Status
 
-Design/preview stage only — no app code yet. Known placeholders still to
-fill before this becomes a real build: founder name/photo, real phone
-number, real address, real testimonials (currently sample/disclosed).
+Design/preview stage only — no app code yet. Confirmed by Denislav on
+2026-12-04: founder name (Денислав Маринов), phone (0896 800 368), and
+service area (Varna + all 12 Varna Province municipalities) — all live
+throughout the site. Still open: legal entity name, office address,
+founder photo, confirmed email domain, Facebook URL, and explicit
+sign-off on keeping package prices public (see
+`client-intake/viber-искане-на-данни.txt`). Testimonials remain
+sample/disclosed until real ones exist.
 
 ## Why this repo exists
 

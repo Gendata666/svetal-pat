@@ -1,22 +1,23 @@
 {
   "_readme": "Single source of truth for Svetal Pat's business facts. Every value marked [ПОПЪЛНИ: ...] is a placeholder and must be replaced with a real, verified fact before go-live -- never ship a placeholder as if it were real. Structured deliberately so this can be lifted directly into the future shared admin panel's business-profile schema instead of being re-typed by hand. Mirrors the role of lib/business.ts in the decoration-by-doroteya project, kept as plain JSON here since there is no app yet.",
 
-  "legalName": "[ПОПЪЛНИ: точно юридическо наименование, както е по регистрация, напр. „Светъл Път“ ЕООД]",
+  "legalName": "[ПОПЪЛНИ: точно юридическо наименование по регистрация, напр. „Светъл Път“ ЕООД -- собственик потвърден (Денислав Маринов), но правната форма още не]",
   "displayName": "Светъл Път",
   "tagline": "Светъл път през най-тежкия ден.",
   "industry": "Погребална агенция",
   "foundedYear": "[ПОПЪЛНИ: година на основаване]",
 
   "contact": {
-    "phone": "[ПОПЪЛНИ: реален денонощен телефон -- демо текущо показва 0800 700 100 като примерен]",
-    "phoneDisplay": "[ПОПЪЛНИ: същия номер, форматиран за показване]",
-    "email": "[ПОПЪЛНИ: реален имейл -- демо текущо показва info@svetalput.bg като примерен]",
-    "website": "[ПОПЪЛНИ: реален домейн, напр. https://svetalput.bg]"
+    "phone": "0896800368",
+    "phoneE164": "+359896800368",
+    "phoneDisplay": "0896 800 368",
+    "email": "[ПОПЪЛНИ: реален имейл -- сайтът засега показва info@svetalput.bg, непотвърден домейн]",
+    "website": "[ПОПЪЛНИ: реален домейн, напр. https://svetalput.bg -- непотвърден]"
   },
 
   "address": {
-    "_note": "Демото нарочно няма адрес -- kontakti.html казва изрично 'Офис адресът се добавя, когато е истински.' Funeral agencies are storefront businesses (families visit in person), unlike Doroteya's home-based business -- so this address SHOULD be public once confirmed, not hidden like Doroteya's geo-coordinates.",
-    "streetAddress": "[ПОПЪЛНИ: точен адрес на офиса]",
+    "_note": "Все още няма потвърден офис адрес -- kontakti.html не показва адрес нарочно. Funeral agencies are storefront businesses (families visit in person), unlike Doroteya's home-based business -- so this address SHOULD be public once confirmed, not hidden like Doroteya's geo-coordinates.",
+    "streetAddress": "[ПОПЪЛНИ: точен адрес на офиса, ако има такъв]",
     "addressLocality": "Варна",
     "postalCode": "[ПОПЪЛНИ: пощенски код]",
     "addressCountry": "BG"
@@ -28,19 +29,27 @@
     "officeVisitsByAppointment": "[ПОПЪЛНИ: ако офисът има отделни приемни часове за срещи -- в момента сайтът казва среща се урежда по телефона в удобен час]"
   },
 
+  "areaServedNote": "Потвърдено от Денислав 2026-12-04: агенцията покрива Варна и практически цялата Варненска област. Пълният списък от 12 общини на областта е в areaServed по-долу (източник: административно деление на България). Маркетинговата копи използва съкратената фраза 'Варна и Варненска област'; структурираните данни (JSON-LD areaServed) изброяват всички общини -- този масив е готов за директно копиране в JSON-LD без преобразуване.",
+  "areaServedLabel": "Варна и Варненска област",
   "areaServed": [
     "Варна",
-    "Девня",
-    "Белослав",
     "Аксаково",
-    "Суворово",
-    "Долен чифлик"
+    "Аврен",
+    "Белослав",
+    "Бяла",
+    "Ветрино",
+    "Вълчи дол",
+    "Девня",
+    "Долни чифлик",
+    "Дългопол",
+    "Провадия",
+    "Суворово"
   ],
 
   "founder": {
-    "name": "[ПОПЪЛНИ: име на основателя -- демо казва 'Име на основателя — предстои']",
+    "name": "Денислав Маринов",
     "role": "Основател, Светъл Път — Варна",
-    "photoPath": "[ПОПЪЛНИ: реална снимка, замества images/road-portrait.jpg]",
+    "photoPath": "[ПОПЪЛНИ: реална снимка, замества images/road-portrait.jpg -- името вече е потвърдено, снимката все още не]",
     "quote": "Основахме Светъл Път, за да посрещаме всяко семейство така, както бихме искали да посрещнат нашето собствено — с търпение, честност и без забързаност."
   },
 
@@ -53,33 +62,37 @@
     {
       "id": "krematsia",
       "name": "Директна кремация",
+      "nameEn": "Direct cremation",
       "priceEUR": 1200,
       "description": "Без поклонение и без свещеник. Транспорт, документи, организация, хладилна камера, координация с крематориум, капсула след кремацията."
     },
     {
       "id": "poklonenie",
       "name": "Кремация с поклонение",
+      "nameEn": "Cremation with a viewing",
       "priceEUR": 1400,
       "description": "Същото като директна кремация, плюс поклонение преди кремацията."
     },
     {
       "id": "grazhdanski",
       "name": "Погребение с граждански ритуал",
+      "nameEn": "Burial with a civil ceremony",
       "priceEUR": 1400,
       "description": "Обикновен ковчег и драперия, обличане, хладилна камера, една скръбна вест, три питки, вино, свещи, 10 подавки. Без свещеник."
     },
     {
       "id": "pravoslaven",
       "name": "Православен обред",
+      "nameEn": "Orthodox funeral service",
       "priceEUR": 1600,
       "description": "Погребението от гражданския пакет, плюс свещеник и опело. 40-ият ден е включен; 3, 6, 9 и 12 месеца по желание, отделно."
     }
   ],
 
-  "pricingNote": "Цените по-горе са от съществуващото демо копи (design/uslugi.html) -- реална клиентска тарифа, не измислена за SEO. Над пакета се доплаща за стоки/услуги извън списъка; точната сметка се казва по телефона.",
+  "pricingNote": "Цените по-горе са реална клиентска тарифа (design/uslugi.html), не измислена за SEO. Над пакета се доплаща за стоки/услуги извън списъка; точната сметка се казва по телефона.",
 
   "reviews": {
-    "_note": "Демото показва примерни/примерни отзиви изрично маркирани като пример -- 'Примерни отзиви за демото. След старта тук стоят реални думи на семейства.' НЕ слагайте aggregateRating в JSON-LD, докато няма реални ревюта в Google Business Profile -- fabricating ratings risks a Google manual action and breaks trust on a vertical where trust is everything.",
+    "_note": "Демонстрационните отзиви на сайта са изрично маркирани като примерни. НЕ слагайте aggregateRating в JSON-LD, докато няма реални ревюта в Google Business Profile -- fabricating ratings risks a Google manual action and breaks trust on a vertical where trust is everything.",
     "hasRealReviews": false,
     "googleBusinessProfileUrl": "[ПОПЪЛНИ: след създаване на профила]"
   }

@@ -98,6 +98,13 @@ nav.topbar{
 .nav-links a:hover{color:var(--ink); background:var(--bg-soft);}
 .nav-links a[aria-current="page"]{color:var(--ink); background:var(--accent-tint);}
 .nav-tools{display:flex; align-items:center; gap:8px;}
+.lang-switch{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:36px; padding:0 12px; border-radius:var(--radius-pill);
+  font-weight:700; font-size:.85rem; letter-spacing:.02em;
+  color:var(--ink-soft); border:1px solid var(--line); text-decoration:none;
+}
+.lang-switch:hover{color:var(--ink); background:var(--bg-soft);}
 .nav-cta,.call-dock{
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   font-weight:700; white-space:nowrap; color:#2A1F0D; text-decoration:none;

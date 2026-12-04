@@ -1,9 +1,12 @@
 # Apple Business (Maps listing) setup — Светъл Път
 
-**Status (2026-12-03): Not started.** Apple Business Connect was folded
-into a single unified "Apple Business" platform (business.apple.com) in
-April 2026 — covers device management, ads, and the Apple Maps/Siri
-business listing (what's actually wanted here) in one sign-up flow.
+**Status (2026-12-04): Not started, still blocked on the address.** Apple
+Business Connect was folded into a single unified "Apple Business"
+platform (business.apple.com) in April 2026 — covers device management,
+ads, and the Apple Maps/Siri business listing (what's actually wanted
+here) in one sign-up flow. Phone and founder name are now confirmed
+(0896 800 368, Денислав Маринов) but don't unblock this one — Apple Maps
+needs a real pinned address, which still doesn't exist.
 
 ## Ownership (same pattern as GBP)
 

@@ -11,76 +11,247 @@
        (see decoration-by-doroteya's app/sitemap.ts for the pattern),
        which will also auto-include live obituaries/blog posts.
     3. Submit the real sitemap URL in Google Search Console.
+  Each <url> entry includes xhtml:link hreflang alternates for both
+  language versions plus x-default, matching the <link rel="alternate">
+  tags already present in each page's <head>.
 -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://svetalput.bg/</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/index.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/" />
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://svetalput.bg/en/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/index.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
     <loc>https://svetalput.bg/sega.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/sega.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/what-to-do-now.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/sega.html" />
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://svetalput.bg/en/what-to-do-now.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/sega.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/what-to-do-now.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/sega.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <url>
     <loc>https://svetalput.bg/uslugi.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/uslugi.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/services.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/uslugi.html" />
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://svetalput.bg/en/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/uslugi.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/services.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/uslugi.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://svetalput.bg/planirane.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/planirane.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/planning-ahead.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/planirane.html" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://svetalput.bg/en/planning-ahead.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/planirane.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/planning-ahead.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/planirane.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://svetalput.bg/nekrolozi.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/nekrolozi.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/obituaries.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/nekrolozi.html" />
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://svetalput.bg/en/obituaries.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/nekrolozi.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/obituaries.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/nekrolozi.html" />
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://svetalput.bg/traurni-stoki.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/traurni-stoki.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/funeral-supplies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/traurni-stoki.html" />
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://svetalput.bg/en/funeral-supplies.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/traurni-stoki.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/funeral-supplies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/traurni-stoki.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
   <url>
     <loc>https://svetalput.bg/za-nas.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/za-nas.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/za-nas.html" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://svetalput.bg/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/za-nas.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/za-nas.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://svetalput.bg/resursi.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/resursi.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/grief-support.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/resursi.html" />
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://svetalput.bg/en/grief-support.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/resursi.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/grief-support.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/resursi.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
     <loc>https://svetalput.bg/vaprosi.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/vaprosi.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/faq.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/vaprosi.html" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://svetalput.bg/en/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/vaprosi.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/faq.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/vaprosi.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://svetalput.bg/kontakti.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/kontakti.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/contact.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/kontakti.html" />
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://svetalput.bg/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/kontakti.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/contact.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/kontakti.html" />
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://svetalput.bg/blog.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/blog.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/blog.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/blog.html" />
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://svetalput.bg/en/blog.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/blog.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/blog.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/blog.html" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
     <loc>https://svetalput.bg/blog/purvite-24-chasa-sled-zaguba.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/blog/purvite-24-chasa-sled-zaguba.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/blog/first-24-hours-after-a-loss.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/blog/purvite-24-chasa-sled-zaguba.html" />
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://svetalput.bg/en/blog/first-24-hours-after-a-loss.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/blog/purvite-24-chasa-sled-zaguba.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/blog/first-24-hours-after-a-loss.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/blog/purvite-24-chasa-sled-zaguba.html" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
   <url>
     <loc>https://svetalput.bg/blog/pravoslaven-pomen-traditsii.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/blog/pravoslaven-pomen-traditsii.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/blog/orthodox-memorial-traditions.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/blog/pravoslaven-pomen-traditsii.html" />
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://svetalput.bg/en/blog/orthodox-memorial-traditions.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/blog/pravoslaven-pomen-traditsii.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/blog/orthodox-memorial-traditions.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/blog/pravoslaven-pomen-traditsii.html" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
     <loc>https://svetalput.bg/llm-info.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/llm-info.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/llm-info.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/llm-info.html" />
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://svetalput.bg/en/llm-info.html</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://svetalput.bg/llm-info.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://svetalput.bg/en/llm-info.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svetalput.bg/llm-info.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
   </url>
 </urlset>
