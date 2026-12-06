@@ -4,27 +4,27 @@
   var SERVICE_INFO = {
     bg: {
       krematsia: {
-        name: "Директна кремация", price: "1 200 €",
+        name: "Директна кремация",
         blurb: "Без поклонение и без свещеник. Подхожда, когато семейството иска тих ритуал на по-късен ден.",
-        items: ["Транспорт, документи, организация", "Хладилна камера", "Координация с крематориум", "Капсула след кремацията"],
+        items: ["Транспорт, документи, организация", "Ковчег за кремация", "Хладилна камера", "Координация с крематориум", "Стандартна урна след кремацията"],
         more: "uslugi.html#krematsia"
       },
       poklonenie: {
-        name: "Кремация с поклонение", price: "1 400 €",
+        name: "Кремация с поклонение",
         blurb: "Същата грижа, с изпращане преди кремацията. Без свещеник, освен ако го поискате отделно.",
-        items: ["Транспорт, документи, организация", "Хладилна камера", "Поклонение", "Капсула след кремацията"],
+        items: ["Транспорт, документи, организация", "Ковчег за кремация", "Хладилна камера", "Поклонение", "Стандартна урна след кремацията"],
         more: "uslugi.html#poklonenie"
       },
       grazhdanski: {
-        name: "Погребение с граждански ритуал", price: "1 400 €",
-        blurb: "Гражданско погребение, без свещеник.",
-        items: ["Обикновен ковчег и драперия", "Обличане и хладилна камера", "Една скръбна вест", "Три питки, вино, свещи, 10 подавки"],
+        name: "Погребение с граждански ритуал",
+        blurb: "Гражданско погребение, без свещеник. Гражданският ритуал представлява съболезнователно слово и се изпълнява от длъжностно лице.",
+        items: ["Обикновен ковчег и драперия", "Обличане и хладилна камера", "3 скръбни вести", "Свещи"],
         more: "uslugi.html#grazhdanski"
       },
       pravoslaven: {
-        name: "Православен обред", price: "1 600 €",
-        blurb: "Погребението от гражданския пакет, плюс свещеник. 40-ият ден е включен.",
-        items: ["Свещеник и опело", "40-ият ден е включен", "По-късните панихиди са отделно", "3 месеца, 6, 9 и 12 месеца — ако ги поискате"],
+        name: "Православен обред",
+        blurb: "Опело, извършено от свещеник в зала. Панихидата на 40-ия ден е включена. Допълнителни панихиди се уреждат отделно.",
+        items: ["Обикновен ковчег и драперия", "Обличане и хладилна камера", "3 скръбни вести", "Погача, вино и жито", "Свещеник и опело", "Панихида на 40-ия ден"],
         more: "uslugi.html#pravoslaven"
       },
       planirane: { name: "Консултация за предварително планиране", blurb: "Спокоен разговор за това какво искате, без спешност. Нищо не се подписва, докато не решите.", more: "planirane.html" },
@@ -46,27 +46,27 @@
     },
     en: {
       krematsia: {
-        name: "Direct cremation", price: "€1,200",
+        name: "Direct cremation",
         blurb: "No viewing and no clergy. Suits a family who wants a quiet, private farewell on a later day.",
-        items: ["Transport, paperwork, coordination", "Refrigeration", "Crematorium coordination", "Capsule after cremation"],
+        items: ["Transport, paperwork, coordination", "Cremation coffin", "Refrigeration", "Crematorium coordination", "Standard urn after cremation"],
         more: "services.html#krematsia"
       },
       poklonenie: {
-        name: "Cremation with a viewing", price: "€1,400",
+        name: "Cremation with a viewing",
         blurb: "The same care, with a farewell before the cremation. No clergy, unless you request one separately.",
-        items: ["Transport, paperwork, coordination", "Refrigeration", "Viewing", "Capsule after cremation"],
+        items: ["Transport, paperwork, coordination", "Cremation coffin", "Refrigeration", "Viewing", "Standard urn after cremation"],
         more: "services.html#poklonenie"
       },
       grazhdanski: {
-        name: "Burial with a civil ceremony", price: "€1,400",
-        blurb: "A civil funeral, without clergy.",
-        items: ["Simple coffin and draping", "Preparation and refrigeration", "One obituary notice", "Three loaves, wine, candles, 10 keepsakes"],
+        name: "Burial with a civil ceremony",
+        blurb: "A civil funeral, without clergy. The civil ceremony consists of a eulogy delivered by a civil officiant.",
+        items: ["Simple coffin and draping", "Preparation and refrigeration", "3 obituary notices", "Candles"],
         more: "services.html#grazhdanski"
       },
       pravoslaven: {
-        name: "Orthodox funeral service", price: "€1,600",
-        blurb: "The civil-ceremony package, plus a priest. The 40th-day memorial is included.",
-        items: ["Priest and funeral rite", "40th-day memorial included", "Later memorial services are billed separately", "3, 6, 9, and 12 months — if requested"],
+        name: "Orthodox funeral service",
+        blurb: "Funeral rite performed by a priest in a ceremony hall. The 40th-day memorial service is included. Additional memorial services are arranged separately.",
+        items: ["Simple coffin and draping", "Preparation and refrigeration", "3 obituary notices", "Ritual bread, wine, and boiled wheat", "Priest and funeral rite", "40th-day memorial service"],
         more: "services.html#pravoslaven"
       },
       planirane: { name: "Planning-ahead consultation", blurb: "An unhurried conversation about what you want. Nothing is signed until you decide to.", more: "planning-ahead.html" },
@@ -212,12 +212,26 @@
         });
         serviceSummary.appendChild(ul);
       }
-      if (info.more) {
-        var moreEl = document.createElement("a");
-        moreEl.className = "more";
-        moreEl.href = info.more;
-        moreEl.textContent = lang === "en" ? "See full package details" : "Вижте пълните подробности";
-        serviceSummary.appendChild(moreEl);
+      if (info.items && info.items.length || info.more) {
+        var actionsEl = document.createElement("div");
+        actionsEl.className = "card-actions";
+        if (info.items && info.items.length) {
+          var callEl = document.createElement("a");
+          callEl.className = "btn-call btn-call-sm";
+          callEl.href = "tel:+359896800368";
+          callEl.setAttribute("aria-label", lang === "en" ? ("Call for " + info.name + " pricing: 0896 800 368") : ("Обадете се за цена за " + info.name + ": 0896 800 368"));
+          callEl.innerHTML = '<svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>';
+          callEl.appendChild(document.createTextNode(lang === "en" ? "Call for price" : "Обадете се за цена"));
+          actionsEl.appendChild(callEl);
+        }
+        if (info.more) {
+          var moreEl = document.createElement("a");
+          moreEl.className = "more";
+          moreEl.href = info.more;
+          moreEl.textContent = lang === "en" ? "See full package details" : "Вижте пълните подробности";
+          actionsEl.appendChild(moreEl);
+        }
+        serviceSummary.appendChild(actionsEl);
       }
       serviceSummary.hidden = false;
     };
