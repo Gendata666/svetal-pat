@@ -1,16 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Static sitemap TEMPLATE for the Svetal Pat demo. Placeholder domain
-  (svetalput.bg) used throughout; swap for the real domain once chosen.
-  NOT live and NOT for submission to Search Console yet: every page in
-  this demo still carries a noindex robots meta tag
-  (intentional, per README). Submitting a sitemap full of noindex pages
-  would be a contradictory signal. At real launch:
-    1. Remove the per-page noindex meta tag.
-    2. Replace this static file with the dynamic app/sitemap.ts generator
-       (see decoration-by-doroteya's app/sitemap.ts for the pattern),
-       which will also auto-include live obituaries/blog posts.
-    3. Submit the real sitemap URL in Google Search Console.
+  Live sitemap for svetalput.bg. Ready for Google Search Console submission.
+  Consider replacing with the dynamic app/sitemap.ts generator once the real
+  Next.js + Payload CMS build exists (see decoration-by-doroteya's
+  app/sitemap.ts for the pattern), which will also auto-include live
+  obituaries/blog posts.
   Each <url> entry includes xhtml:link hreflang alternates for both
   language versions plus x-default, matching the <link rel="alternate">
   tags already present in each page's <head>.

@@ -1,8 +1,5 @@
-# Static robots.txt TEMPLATE for the Svetal Pat demo.
-# NOT live yet -- every page in this demo still carries its own
-# <meta name="robots" content="noindex"> tag (intentional, pre-launch).
-# This file stays a template until that per-page noindex is removed at
-# real launch; at that point, replace with a dynamic app/robots.ts
+# Live as of the svetalput.bg launch. Consider replacing with a dynamic
+# app/robots.ts once the real Next.js + Payload CMS build exists
 # (see decoration-by-doroteya's app/robots.ts for the pattern).
 
 User-agent: *
